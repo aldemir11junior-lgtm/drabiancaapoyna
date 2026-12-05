@@ -276,11 +276,11 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
   background: radial-gradient(55% 70% at 74% 42%, rgba(198, 155, 145, .28), transparent 70%);
   pointer-events: none;
 }
-.hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+.hero__grid { display: grid; grid-template-columns: 1.18fr .82fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
 .hero__content { position: relative; z-index: 2; }
 .hero__content { container-type: inline-size; }
 /* notebook e monitor: título sempre em 2 linhas; a fonte se ajusta à largura da coluna (cqi) */
-.hero__title { font-size: clamp(2.2rem, min(10.6cqi, 8.5svh), 4.4rem); margin-bottom: 1.6rem; }
+.hero__title { font-size: clamp(2.2rem, min(8.7cqi, 8.5svh), 4.8rem); margin-bottom: 1.6rem; } /* linha mais longa ≈ 11,2em */
 .hero__line { display: block; white-space: nowrap; }
 .hero__rotator { font-family: var(--serif); font-size: clamp(1.1rem, 1.7vw, 1.35rem); font-style: italic; color: var(--text-soft); margin-bottom: 1.4rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 .28em; line-height: 1.35; }
 .hero__text { max-width: 30rem; color: var(--text-soft); margin-bottom: 2.4rem; }
@@ -323,7 +323,7 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
    que sobe por cima dela ao rolar. Medidas pela altura da tela para tudo ficar proporcional. */
 .hero {
   --edge: max(var(--gutter), calc((100% - var(--container)) / 2)); /* borda direita do conteúdo */
-  --ch: calc(100svh - var(--peek) - var(--header-h) - 6px);         /* altura da foto */
+  --ch: min(calc(100svh - var(--peek) - var(--header-h) - 6px), calc(var(--container) * .58)); /* altura da foto (limitada em telas muito grandes) */
 }
 .hero__media { position: static; min-height: 1px; }
 .hero__cutout {
@@ -757,6 +757,11 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
   .hero__title { margin-bottom: 1rem; }
   .hero__rotator { margin-bottom: 1rem; }
   .hero__text { margin-bottom: 1.6rem; }
+}
+
+/* notebook: coluna do texto mais larga para o título ficar maior */
+@media (min-width: 1181px) and (max-width: 1680px) {
+  .hero__grid { grid-template-columns: 1.25fr .75fr; }
 }
 
 /* tablet deitado / notebook pequeno */
