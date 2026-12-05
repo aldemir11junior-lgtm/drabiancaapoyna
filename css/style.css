@@ -285,6 +285,10 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
 .hero__rotator { font-family: var(--serif); font-size: clamp(1.1rem, 1.7vw, 1.35rem); font-style: italic; color: var(--text-soft); margin-bottom: 1.4rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 .28em; line-height: 1.35; }
 .hero__text { max-width: 30rem; color: var(--text-soft); margin-bottom: 2.4rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+/* lista de procedimentos abaixo do título: cada item inteiro, sem quebrar no meio */
+.hero__text--list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .3rem 1.1rem; max-width: none;
+  min-height: calc(1.75em * 3); } /* reserva o espaço do texto antigo (3 linhas) para o topo não mudar de posição */
+.hero__text--list span { white-space: nowrap; }
 
 /* Palavras que se alternam */
 .rotator { display: inline-block; height: 1.35em; overflow: hidden; vertical-align: bottom; color: var(--btn); }
@@ -867,6 +871,9 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
   .footer__grid { grid-template-columns: 1fr; }
   .wa-float { right: 16px; bottom: 16px; width: 54px; height: 54px; }
 }
+
+/* celulares estreitos: o texto antigo ocupava 4 linhas */
+@media (max-width: 420px) { .hero__text--list { min-height: calc(1.75em * 4); } }
 
 /* Só nos celulares: a foto original da Bianca (fundo marrom) como fundo do topo, levemente escurecida */
 @media (max-width: 600px) {
