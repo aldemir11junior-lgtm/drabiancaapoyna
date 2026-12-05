@@ -123,10 +123,39 @@ if (toggle && mobileMenu) {
   document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 }
 
+/* ---------- Menu em cápsula: destaque que desliza até o item ---------- */
+const nav = $(".nav");
+const pill = $(".nav__pill");
+const navLinks = $$(".nav__list a");
+function movePill(a) {
+  if (!pill || !nav) return;
+  if (!a) { pill.style.opacity = 0; return; }
+  const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+  pill.style.width = `${r.width}px`;
+  pill.style.transform = `translateX(${r.left - n.left}px)`;
+  pill.style.opacity = 1;
+}
+const currentLink = () => navLinks.find((a) => a.classList.contains("is-current"));
+navLinks.forEach((a) => {
+  a.addEventListener("mouseenter", () => movePill(a));
+  a.addEventListener("focus", () => movePill(a));
+});
+nav?.addEventListener("mouseleave", () => movePill(currentLink()));
+// marca no menu a seção que está na tela
+const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href")?.replace(/^.*#/, "#") || "")).filter(Boolean);
+function markCurrent() {
+  if (!sections.length) return;
+  const y = window.innerHeight * 0.35;
+  let cur = null;
+  sections.forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) cur = s; });
+  navLinks.forEach((a) => a.classList.toggle("is-current", cur && a.getAttribute("href").endsWith("#" + cur.id)));
+  if (!nav?.matches(":hover")) movePill(currentLink());
+}
+
 /* ---------- Efeitos ligados à rolagem (um único loop rAF) ---------- */
 const timeline = $(".timeline");
 const timelineSteps = $$(".timeline__step");
-const heroImg = $(".hero__img");
+const heroImg = $(".hero__cutout");
 let lastY = 0;
 let ticking = false;
 
@@ -141,6 +170,7 @@ function onScroll() {
   }
   lastY = y;
   waFloat?.classList.toggle("is-visible", y > vh * 0.6);
+  markCurrent();
 
   if (reduceMotion) {
     timelineSteps.forEach((s) => s.classList.add("is-active"));
@@ -462,13 +492,5 @@ if (finePointer && !reduceMotion) {
       btn.style.transform = `translate(${x * 0.22}px, ${y * 0.3}px)`;
     });
     btn.addEventListener("mouseleave", () => (btn.style.transform = ""));
-  });
-
-  // Luz que segue o mouse no hero
-  const hero = $(".hero");
-  hero?.addEventListener("mousemove", (e) => {
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    hero.style.setProperty("--my", `${e.clientY - r.top}px`);
   });
 }
