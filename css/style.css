@@ -381,7 +381,7 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
   font-size: .72rem; letter-spacing: .2em;
 }
 .about__sign img { width: 30px; }
-.about__content > p { color: var(--text-soft); margin-bottom: 1.2rem; max-width: 560px; }
+.about__content > p { color: var(--text-soft); margin-bottom: 1.2rem; max-width: none; } /* texto vai até a borda dos cartões */
 
 .pillars { display: grid; gap: 14px; margin-top: 2.4rem; }
 .pillar {
@@ -866,6 +866,18 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
   .lightbox__img { max-height: 70vh; }
   .footer__grid { grid-template-columns: 1fr; }
   .wa-float { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+}
+
+/* Só nos celulares: a foto original da Bianca (fundo marrom) como fundo do topo, levemente escurecida */
+@media (max-width: 600px) {
+  .hero__cutout { display: none; }
+  .hero__media::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(42, 29, 27, .25) 0%, rgba(42, 29, 27, .4) 35%, rgba(42, 29, 27, .82) 62%, rgba(42, 29, 27, .95) 100%),
+      url("../assets/img/bianca-hero.webp") 50% 12% / cover no-repeat;
+  }
+  .hero__content::before { display: none; } /* o próprio escurecimento da foto já dá leitura ao texto */
 }
 
 /* Acessibilidade: movimento reduzido */
