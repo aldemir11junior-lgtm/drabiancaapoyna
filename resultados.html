@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultados | Dra. Bianca Apoyná</title>
+  <meta name="description" content="Resultados reais de pacientes da Dra. Bianca Apoyná: toxina botulínica, preenchimento labial, perfiloplastia, Protocolo Frame Lift e skinbooster." />
+  <meta name="theme-color" content="#F8F2EE" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Resultados | Dra. Bianca Apoyná" />
+  <meta property="og:description" content="Antes e depois de pacientes atendidas pela Dra. Bianca Apoyná." />
+  <meta property="og:image" content="assets/img/og-image.jpg" />
+
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-results">
+
+  <!-- Cursor personalizado (apenas desktop) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="Dra. Bianca Apoyná - página inicial">
+        <img src="assets/logo/monograma-marrom.png" alt="" class="brand__mark" width="40" height="38" />
+        <span class="brand__text">
+          <strong>Dra. Bianca Apoyná</strong>
+          <small>Harmonização Orofacial</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="index.html#sobre" class="link-underline">Sobre</a></li>
+          <li><a href="index.html#procedimentos" class="link-underline">Procedimentos</a></li>
+          <li><a href="index.html#resultados" class="link-underline">Resultados</a></li>
+          <li><a href="index.html#duvidas" class="link-underline">Dúvidas</a></li>
+        </ul>
+        <a href="#" data-wa="Olá, Dra. Bianca! Vi os resultados no site e gostaria de agendar uma avaliação." class="btn btn--sm btn--shine magnetic">Agendar avaliação</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#procedimentos">Procedimentos</a></li>
+      <li><a href="index.html#indicacoes">Indicações</a></li>
+      <li><a href="index.html#resultados">Resultados</a></li>
+      <li><a href="index.html#processo">Como funciona</a></li>
+      <li><a href="index.html#duvidas">Dúvidas</a></li>
+    </ul>
+    <a href="#" data-wa="Olá, Dra. Bianca! Vi os resultados no site e gostaria de agendar uma avaliação." class="btn">Agendar avaliação</a>
+  </div>
+
+  <main>
+
+    <!-- ============ TOPO DA PÁGINA ============ -->
+    <section class="page-hero">
+      <div class="container">
+        <a href="index.html#resultados" class="back-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Voltar para o site
+        </a>
+        <p class="eyebrow reveal">Resultados reais</p>
+        <!-- o título e a contagem mudam conforme o procedimento escolhido (js/main.js) -->
+        <h1 class="page-title reveal" data-gallery-title>Todos os resultados</h1>
+        <p class="section-sub reveal"><span data-gallery-count>37</span> casos de pacientes atendidas pela Dra. Bianca. Toque em uma imagem para ampliar.</p>
+      </div>
+    </section>
+
+    <!-- ============ GALERIA COMPLETA ============ -->
+    <section class="section results results--page" id="galeria">
+      <div class="container">
+        <div class="filters reveal" role="tablist" aria-label="Filtrar resultados por procedimento">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+          <button class="filter" data-filter="toxina" role="tab" aria-selected="false">Toxina Botulínica</button>
+          <button class="filter" data-filter="labial" role="tab" aria-selected="false">Preenchimento Labial</button>
+          <button class="filter" data-filter="perfiloplastia" role="tab" aria-selected="false">Perfiloplastia</button>
+          <button class="filter" data-filter="frame-lift" role="tab" aria-selected="false">Frame Lift</button>
+          <button class="filter" data-filter="skinbooster" role="tab" aria-selected="false">Skinbooster</button>
+        </div>
+
+        <div class="gallery" id="gallery"><!-- gerado em js/main.js --></div>
+
+        <div class="gallery__more">
+          <button class="btn btn--ghost" id="load-more">Ver mais resultados</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="cta">
+      <div class="container cta__grid">
+        <div class="cta__media reveal-mask">
+          <img src="assets/img/bianca-cta.webp" alt="Dra. Bianca Apoyná" loading="lazy" width="892" height="1280" />
+        </div>
+        <div class="cta__content">
+          <p class="eyebrow eyebrow--light reveal">Agende sua avaliação</p>
+          <h2 class="cta__title split-words">Gostou do que viu? Sua transformação começa com uma <em>conversa</em></h2>
+          <p class="reveal">Vamos juntas planejar o que faz sentido para o seu rosto. Clique abaixo e fale diretamente comigo pelo WhatsApp.</p>
+          <a href="#" data-wa="Olá, Dra. Bianca! Vi os resultados no site e gostaria de agendar uma avaliação." class="btn btn--light btn--lg btn--shine magnetic reveal">
+            <svg viewBox="0 0 32 32" class="wa-icon" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.4L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo/monograma-dourado.png" alt="" class="footer__mono" />
+        <div>
+          <strong>Dra. Bianca Apoyná</strong>
+          <span>Cirurgiã-Dentista · Harmonização Orofacial</span>
+          <span>CRO MS 09534</span>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html#sobre" class="link-underline">Sobre</a></li>
+          <li><a href="index.html#procedimentos" class="link-underline">Procedimentos</a></li>
+          <li><a href="index.html#indicacoes" class="link-underline">Indicações</a></li>
+          <li><a href="index.html#resultados" class="link-underline">Resultados</a></li>
+          <li><a href="index.html#duvidas" class="link-underline">Dúvidas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="#" data-wa="Olá, Dra. Bianca! Vim pelo site." class="link-underline">WhatsApp <span data-wa-label>(18) 99650-7898</span></a></li>
+          <li><a href="#" data-instagram class="link-underline" target="_blank" rel="noopener">Instagram <span data-instagram-label>@dra.biancaapoyna</span></a></li>
+          <li class="footer__address" data-address></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span data-year></span> Dra. Bianca Apoyná. Todos os direitos reservados.</span>
+      <span>Responsável técnica: Dra. Bianca Apoyná · CRO MS 09534</span>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flutuante -->
+  <a href="#" data-wa="Olá, Dra. Bianca! Vi os resultados no site e gostaria de agendar uma avaliação." class="wa-float" aria-label="Fale pelo WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.4L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <!-- Lightbox (janela que nasce do card) -->
+  <div class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Resultado ampliado">
+    <button class="lightbox__close" aria-label="Fechar">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Anterior">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img src="" alt="" class="lightbox__img" />
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Próximo">&#8250;</button>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
