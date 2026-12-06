@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261207i" />
+  <link rel="stylesheet" href="css/style.css?v=20261208m" />
 </head>
 <body class="page-results">
 
@@ -38,7 +38,7 @@
         <img src="assets/logo/monograma-marrom.png" alt="" class="brand__mark" width="40" height="38" />
         <span class="brand__text">
           <strong>Dra. Bianca Apoyná</strong>
-          <small>Harmonização Orofacial</small>
+          <small>Cirurgiã Dentista</small>
         </span>
       </a>
 
@@ -89,7 +89,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
               Voltar
             </a>
-            <p class="eyebrow reveal">Resultados reais · antes e depois</p>
+            <p class="eyebrow reveal">Resultados</p>
             <!-- o título e a contagem mudam conforme o procedimento escolhido (js/main.js) -->
             <h1 class="page-title reveal" data-gallery-title>Todos os resultados</h1>
           </div>
@@ -103,10 +103,14 @@
           <button class="filter" data-filter="frame-lift" role="tab" aria-selected="false">Frame Lift</button>
         </div>
 
-        <div class="gallery" id="gallery"><!-- gerado em js/main.js --></div>
-
-        <div class="gallery__more">
-          <button class="btn btn--ghost" id="load-more">Ver mais resultados</button>
+        <div class="gallery-wrap">
+          <button class="gallery__arrow gallery__arrow--prev" type="button" aria-label="Fotos anteriores" disabled>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="gallery" id="gallery"><!-- gerado em js/main.js --></div>
+          <button class="gallery__arrow gallery__arrow--next" type="button" aria-label="Próximas fotos">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -133,38 +137,31 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <img src="assets/logo/monograma-dourado.png" alt="" class="footer__mono" />
-        <div>
-          <strong>Dra. Bianca Apoyná</strong>
-          <span>Cirurgiã-Dentista · Harmonização Orofacial</span>
-          <span>CRO MS 09534</span>
+    <div class="container footer__row">
+      <div class="footer__social">
+        <a href="#" data-instagram target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+        <a href="#" data-wa="Olá, Dra. Bianca! Vim pelo site." aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" class="ico-fill"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.4L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+      </div>
+
+      <div class="footer__center">
+        <div class="footer__info">
+          <div class="footer__brand">
+            <img src="assets/logo/monograma-dourado.png" alt="" class="footer__mono" />
+            <div>
+              <strong>Dra. Bianca Apoyná</strong>
+              <span>Cirurgiã Dentista · CRO MS 09534</span>
+            </div>
+          </div>
+          <p class="footer__copy">© <span data-year></span> Dra. Bianca Apoyná · Todos os direitos reservados.</p>
+        </div>
+
+        <div class="footer__sep" aria-hidden="true"></div>
+
+        <div class="footer__dev">
+          <span>Desenvolvido por</span>
+          <a href="https://www.aldemgestao.com.br" target="_blank" rel="noopener" aria-label="Aldem Gestão Estratégica"><img src="assets/logo/logo-aldem.png" alt="Aldem Gestão Estratégica" width="132" height="34" /></a>
         </div>
       </div>
-
-      <div class="footer__col">
-        <h4>Navegação</h4>
-        <ul>
-          <li><a href="index.html#sobre" class="link-underline">Sobre</a></li>
-          <li><a href="index.html#procedimentos" class="link-underline">Procedimentos</a></li>
-          <li><a href="index.html#indicacoes" class="link-underline">Indicações</a></li>
-          <li><a href="index.html#duvidas" class="link-underline">Dúvidas</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Contato</h4>
-        <ul>
-          <li><a href="#" data-wa="Olá, Dra. Bianca! Vim pelo site." class="link-underline">WhatsApp <span data-wa-label>(18) 99650-7898</span></a></li>
-          <li><a href="#" data-instagram class="link-underline" target="_blank" rel="noopener">Instagram <span data-instagram-label>@dra.biancaapoyna</span></a></li>
-          <li class="footer__address" data-address></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer__bottom">
-      <span>© <span data-year></span> Dra. Bianca Apoyná. Todos os direitos reservados.</span>
-      <span>Responsável técnica: Dra. Bianca Apoyná · CRO MS 09534</span>
     </div>
   </footer>
 
@@ -184,6 +181,6 @@
     <button class="lightbox__nav lightbox__nav--next" aria-label="Próximo">&#8250;</button>
   </div>
 
-  <script src="js/main.js?v=20261207i" defer></script>
+  <script src="js/main.js?v=20261208m" defer></script>
 </body>
 </html>
