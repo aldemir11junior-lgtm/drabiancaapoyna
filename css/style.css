@@ -383,16 +383,16 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
 .about__media { position: relative; width: 100%; max-width: 32rem; justify-self: center; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow); }
 .about__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; } /* menos parede, mais da Bianca */
 .about__sign {
-  position: absolute; left: 20px; bottom: 20px;
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 18px 12px 14px;
+  position: absolute; left: 16px; bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 13px 7px 10px;
   background: rgba(73, 54, 50, .55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 100px; color: var(--bg);
-  font-size: .72rem; letter-spacing: .2em;
+  font-size: .6rem; letter-spacing: .18em;
 }
-.about__sign img { width: 30px; }
+.about__sign img { width: 20px; }
 .about__content > p { color: var(--text-soft); margin-bottom: 1.2rem; max-width: none; } /* texto vai até a borda dos cartões */
 
 .pillars { display: grid; gap: 14px; margin-top: 2.4rem; }
@@ -883,6 +883,9 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
   .proc-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 14px; margin-inline: calc(-1 * var(--gutter)); padding: 6px var(--gutter) 24px; scrollbar-width: none; }
   .proc-grid::-webkit-scrollbar { display: none; }
   .proc-card { flex: 0 0 min(250px, 70vw); scroll-snap-align: start; }
+  /* cards fixos: só deslizam quando a pessoa arrasta para o lado */
+  .proc-grid { scroll-snap-type: x proximity; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+  .proc-grid .proc-card.reveal { opacity: 1; transform: none; transition: none; }
 
   .tr-head { flex-direction: column; align-items: flex-start; gap: 20px; }
   .tr-item { flex: 0 0 min(42vw, 280px); }
@@ -945,6 +948,12 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
   .pillar__icon svg { width: 18px; height: 18px; }
   .pillar strong { font-size: 1.08rem; }
   .pillar div span { grid-column: 1 / -1; align-self: start; font-size: .88rem; line-height: 1.55; display: block; }
+}
+
+/* telas de toque: sem o efeito de "passar o mouse" que deixava o card levantado após o toque */
+@media (hover: none) {
+  .proc-card:hover { transform: none; box-shadow: 0 14px 34px -22px rgba(73, 54, 50, .45); }
+  .proc-card:hover .proc-card__media > img { transform: none; }
 }
 
 /* Acessibilidade: movimento reduzido */
