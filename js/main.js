@@ -110,6 +110,16 @@ const header = $(".header");
 const waFloat = $(".wa-float");
 const toggle = $(".menu-toggle");
 const mobileMenu = $("#mobile-menu");
+
+/* ---------- Botão flutuante do WhatsApp: some na chamada final e no rodapé (que já têm o botão) ---------- */
+if (waFloat) {
+  const visiveis = new Set();
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
+    waFloat.classList.toggle("is-hidden", visiveis.size > 0);
+  });
+  $$(".cta, .footer").forEach((el) => obs.observe(el));
+}
 function setMenu(open) {
   if (!toggle || !mobileMenu) return;
   document.body.classList.toggle("menu-open", open);
@@ -312,9 +322,24 @@ if (gallery) {
     });
   }
 
+  const setaAnt = $(".gallery__arrow--prev");
+  const setaProx = $(".gallery__arrow--next");
+  function atualizaSetas() {
+    const max = gallery.scrollWidth - gallery.clientWidth - 2;
+    if (setaAnt) setaAnt.disabled = gallery.scrollLeft <= 2;
+    if (setaProx) setaProx.disabled = gallery.scrollLeft >= max;
+  }
+  // cada clique desliza as fotos para o lado, uma de cada vez
+  const passo = () => { const f = gallery.querySelector(".g-item"); return f ? f.getBoundingClientRect().width + parseFloat(getComputedStyle(gallery).columnGap || 0) : gallery.clientWidth; };
+  setaAnt?.addEventListener("click", () => gallery.scrollBy({ left: -passo() }));
+  setaProx?.addEventListener("click", () => gallery.scrollBy({ left: passo() }));
+  gallery.addEventListener("scroll", atualizaSetas, { passive: true });
+  window.addEventListener("resize", atualizaSetas);
+
   function renderGallery({ animate = true } = {}) {
     const list = itemsFor(currentFilter);
-    visibleItems = list.slice(0, visibleCount);
+    visibleItems = list; // todas as fotos na mesma fileira; as setas passam para o lado
+    gallery.scrollTo({ left: 0, behavior: "instant" });
 
     // FLIP: First — guarda posições atuais dos itens que continuam
     const first = new Map();
@@ -352,6 +377,7 @@ if (gallery) {
 
     if (loadMore) loadMore.parentElement.hidden = visibleCount >= list.length;
     bindTilt();
+    atualizaSetas();
   }
 
   $$(".filter").forEach((btn) =>
@@ -443,6 +469,26 @@ if (gallery) {
       touchX = null;
     });
   }
+}
+
+/* ---------- FAQ em colunas independentes: 3 no computador, 2 no tablet, 1 no celular ---------- */
+const faqBox = $(".accordion");
+if (faqBox) {
+  const faqItems = $$(".acc", faqBox);
+  const mqFaq900 = window.matchMedia("(min-width: 901px)");
+  const mqFaq600 = window.matchMedia("(min-width: 601px)");
+  let faqCols = 0;
+  const montarFaq = () => {
+    const n = mqFaq900.matches ? 3 : mqFaq600.matches ? 2 : 1; // mesmos pontos de quebra do CSS
+    if (n === faqCols) return;
+    faqCols = n;
+    const cols = Array.from({ length: n }, () => Object.assign(document.createElement("div"), { className: "acc-col" }));
+    faqItems.forEach((a, i) => cols[i % n].appendChild(a)); // 01,02,03 em cima; 04,05 embaixo
+    faqBox.replaceChildren(...cols);
+  };
+  montarFaq();
+  mqFaq900.addEventListener("change", montarFaq);
+  mqFaq600.addEventListener("change", montarFaq);
 }
 
 /* ---------- Sanfona (FAQ) ---------- */

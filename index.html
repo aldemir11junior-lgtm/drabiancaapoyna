@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261207i" />
+  <link rel="stylesheet" href="css/style.css?v=20261208m" />
 </head>
 <body class="is-loading has-dark-hero">
 
@@ -45,7 +45,7 @@
         <img src="assets/logo/monograma-marrom.png" alt="" class="brand__mark" width="40" height="38" />
         <span class="brand__text">
           <strong>Dra. Bianca Apoyná</strong>
-          <small>Harmonização Orofacial</small>
+          <small>Cirurgiã Dentista</small>
         </span>
       </a>
 
@@ -96,21 +96,20 @@
             <span class="hero__line">Harmonização facial com</span> <span class="hero__line"><em>naturalidade e precisão</em></span>
           </h1>
 
-          <p class="hero__rotator reveal" style="--d:6">
-            Procedimentos pensados para
-            <span class="rotator" aria-live="polite">
-              <span class="rotator__track">
-                <span>harmonizar o seu rosto.</span>
-                <span>valorizar seus traços.</span>
-                <span>elevar sua autoestima.</span>
-                <span>harmonizar o seu rosto.</span>
+          <!-- frase fixa + procedimento que troca sozinho -->
+          <div class="hero__tags">
+            <p class="hero__rotator reveal" style="--d:6">
+              Realce seus traços com
+              <span class="rotator" aria-live="polite">
+                <span class="rotator__track">
+                  <span>Toxina Botulínica</span>
+                  <span>Preenchimento</span>
+                  <span>Bioestimuladores</span>
+                  <span>Toxina Botulínica</span>
+                </span>
               </span>
-            </span>
-          </p>
-
-          <p class="hero__text hero__text--list reveal" style="--d:7">
-            <span>▫️Toxina Botulínica</span> <span>▫️Preenchimento</span> <span>▫️Bioestimuladores</span>
-          </p>
+            </p>
+          </div>
 
           <div class="hero__actions reveal" style="--d:8">
             <a href="#" data-wa="Olá, Dra. Bianca! Vim pelo site e gostaria de agendar uma avaliação." class="btn btn--shine">
@@ -250,15 +249,15 @@
           <p class="eyebrow reveal">Indicações</p>
           <h2 class="section-title split-words">Para quem é <em>indicado</em></h2>
           <p class="reveal">A harmonização orofacial é para quem deseja cuidar da própria imagem com segurança e naturalidade. Veja se você se identifica com algum destes pontos:</p>
-          <a href="#" data-wa="Olá, Dra. Bianca! Gostaria de saber qual procedimento é indicado para mim." class="btn btn--shine magnetic reveal">
-            Descobrir o ideal para mim
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-
           <div class="indications__note reveal">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
             <p><strong>Importante:</strong> gestantes, lactantes e pessoas com infecção ou inflamação ativa na região não devem realizar os procedimentos. Outras condições de saúde são avaliadas na consulta.</p>
           </div>
+
+          <a href="#" data-wa="Olá, Dra. Bianca! Gostaria de saber qual procedimento é indicado para mim." class="btn btn--shine magnetic reveal">
+            Descobrir o ideal para mim
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
 
         <ul class="ind-list">
@@ -266,7 +265,7 @@
             <span class="ind__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
             <div class="ind__body">
               <h3>Quer suavizar as linhas de expressão</h3>
-              <p>Rugas na testa, entre as sobrancelhas ou ao redor dos olhos que deixam o semblante cansado ou com ar de bravo.</p>
+              <p>Rugas na testa, entre as sobrancelhas ou ao redor dos olhos que deixam o semblante cansado.</p>
             </div>
             <span class="ind__tag">Toxina Botulínica</span>
           </li>
@@ -329,7 +328,7 @@
           <li class="timeline__step">
             <span class="timeline__dot">1</span>
             <h3>Avaliação personalizada</h3>
-            <p>Uma conversa sem pressa para entender suas queixas, expectativas e histórico de saúde.</p>
+            <p>Uma conversa para entender suas queixas, expectativas e histórico de saúde.</p>
           </li>
           <li class="timeline__step">
             <span class="timeline__dot">2</span>
@@ -352,11 +351,10 @@
 
     <!-- ============ FAQ ============ -->
     <section class="section faq" id="duvidas">
-      <div class="container faq__grid">
-        <div class="section-head">
+      <div class="container faq__stack">
+        <div class="section-head section-head--center">
           <p class="eyebrow reveal">Dúvidas frequentes</p>
           <h2 class="section-title split-words">Tudo o que você <em>precisa saber</em></h2>
-          <p class="reveal">Ficou com alguma outra dúvida? Me chame no WhatsApp, vou adorar conversar com você.</p>
         </div>
 
         <div class="accordion">
@@ -380,7 +378,12 @@
             <button class="acc__btn" aria-expanded="false">Como sei qual procedimento é ideal para mim?<span class="acc__icon"></span></button>
             <div class="acc__panel"><div><p>É exatamente para isso que existe a avaliação. Nela, analiso sua face, entendo seus objetivos e indico o protocolo mais adequado, com total transparência.</p></div></div>
           </div>
+          <div class="acc reveal">
+            <button class="acc__btn" aria-expanded="false">Quem não pode fazer os procedimentos?<span class="acc__icon"></span></button>
+            <div class="acc__panel"><div><p>Gestantes, lactantes e pessoas com infecção ou inflamação ativa na região não devem realizar os procedimentos. Outras condições de saúde são avaliadas na consulta, com base no seu histórico.</p></div></div>
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -406,39 +409,31 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <img src="assets/logo/monograma-dourado.png" alt="" class="footer__mono" />
-        <div>
-          <strong>Dra. Bianca Apoyná</strong>
-          <span>Cirurgiã-Dentista · Harmonização Orofacial</span>
-          <span>CRO MS 09534</span>
+    <div class="container footer__row">
+      <div class="footer__social">
+        <a href="#" data-instagram target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+        <a href="#" data-wa="Olá, Dra. Bianca! Vim pelo site." aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" class="ico-fill"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.4L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+      </div>
+
+      <div class="footer__center">
+        <div class="footer__info">
+          <div class="footer__brand">
+            <img src="assets/logo/monograma-dourado.png" alt="" class="footer__mono" />
+            <div>
+              <strong>Dra. Bianca Apoyná</strong>
+              <span>Cirurgiã Dentista · CRO MS 09534</span>
+            </div>
+          </div>
+          <p class="footer__copy">© <span data-year></span> Dra. Bianca Apoyná · Todos os direitos reservados.</p>
+        </div>
+
+        <div class="footer__sep" aria-hidden="true"></div>
+
+        <div class="footer__dev">
+          <span>Desenvolvido por</span>
+          <a href="https://www.aldemgestao.com.br" target="_blank" rel="noopener" aria-label="Aldem Gestão Estratégica"><img src="assets/logo/logo-aldem.png" alt="Aldem Gestão Estratégica" width="132" height="34" /></a>
         </div>
       </div>
-
-      <div class="footer__col">
-        <h4>Navegação</h4>
-        <ul>
-          <li><a href="#sobre" class="link-underline">Sobre</a></li>
-          <li><a href="#procedimentos" class="link-underline">Procedimentos</a></li>
-          <li><a href="#indicacoes" class="link-underline">Indicações</a></li>
-          <li><a href="#duvidas" class="link-underline">Dúvidas</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Contato</h4>
-        <ul>
-          <li><a href="#" data-wa="Olá, Dra. Bianca! Vim pelo site." class="link-underline">WhatsApp <span data-wa-label>(18) 99650-7898</span></a></li>
-          <li><a href="#" data-instagram class="link-underline" target="_blank" rel="noopener">Instagram <span data-instagram-label>@dra.biancaapoyna</span></a></li>
-          <!-- TODO: inserir endereço do consultório -->
-          <li class="footer__address" data-address></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer__bottom">
-      <span>© <span data-year></span> Dra. Bianca Apoyná. Todos os direitos reservados.</span>
-      <span>Responsável técnica: Dra. Bianca Apoyná · CRO MS 09534</span>
     </div>
   </footer>
 
@@ -448,6 +443,6 @@
   </a>
 
 
-  <script src="js/main.js?v=20261207i" defer></script>
+  <script src="js/main.js?v=20261208m" defer></script>
 </body>
 </html>
