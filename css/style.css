@@ -1055,7 +1055,8 @@ body.is-loaded .preloader { clip-path: inset(0 0 100% 0); pointer-events: none; 
   /* o botão vem depois da lista (indicações) e depois dos passos (como funciona) */
   .indications__grid, .process__grid { row-gap: 0; }
   .indications__head, .process__head { display: contents; }
-  .indications__head > .btn, .process__head > .btn { order: 1; justify-self: start; margin-top: 2.2rem; }
+  .indications__head > .btn, .process__head > .btn { order: 1; justify-self: center; margin-top: 2.2rem; }
+  .hero__actions { justify-content: center; }
   .indications__head > .indications__note { margin-bottom: 2rem; }
 
   /* "Agende sua avaliação": botão centralizado */
