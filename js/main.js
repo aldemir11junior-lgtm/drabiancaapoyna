@@ -17,13 +17,13 @@ const CONFIG = {
   address: "",
 };
 
-/* Galeria de resultados (resultados.html): arquivos assets/img/<key>-01.webp ... */
+/* Galeria de resultados (resultados.html): arquivos assets/img/<key>-01.webp ...
+   "count" usa todas as fotos de 01 até N; "files" escolhe só os números listados. */
 const GALLERY = [
   { key: "toxina", label: "Toxina Botulínica", count: 5 },
-  { key: "labial", label: "Preenchimento Labial", count: 20 },
-  { key: "perfiloplastia", label: "Perfiloplastia", count: 5 },
+  { key: "labial", label: "Preenchimento Labial", files: [2, 4, 6, 8, 9, 16, 17] }, // só as que mostram antes e depois
+  { key: "perfiloplastia", label: "Perfiloplastia", files: [1, 2, 3, 4] }, // só as que mostram antes e depois
   { key: "frame-lift", label: "Protocolo Frame Lift", count: 5 },
-  { key: "skinbooster", label: "Skinbooster", count: 2 },
 ];
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -126,7 +126,7 @@ if (toggle && mobileMenu) {
 /* ---------- Menu em cápsula: destaque que desliza até o item ---------- */
 const nav = $(".nav");
 const pill = $(".nav__pill");
-const navLinks = $$(".nav__list a");
+const navLinks = $$(".nav__list a, .nav__list .filter");
 function movePill(a) {
   if (!pill || !nav) return;
   if (!a) { pill.style.opacity = 0; return; }
@@ -135,14 +135,18 @@ function movePill(a) {
   pill.style.transform = `translateX(${r.left - n.left}px)`;
   pill.style.opacity = 1;
 }
-const currentLink = () => navLinks.find((a) => a.classList.contains("is-current"));
+const currentLink = () => navLinks.find((a) => a.classList.contains("is-current") || a.classList.contains("is-active"));
 navLinks.forEach((a) => {
   a.addEventListener("mouseenter", () => movePill(a));
   a.addEventListener("focus", () => movePill(a));
 });
 nav?.addEventListener("mouseleave", () => movePill(currentLink()));
+// reposiciona o destaque depois que a fonte carrega e quando a janela muda de tamanho
+document.fonts?.ready.then(() => movePill(currentLink()));
+window.addEventListener("load", () => movePill(currentLink()));
+window.addEventListener("resize", () => movePill(currentLink()));
 // marca no menu a seção que está na tela
-const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href")?.replace(/^.*#/, "#") || "")).filter(Boolean);
+const sections = navLinks.filter((a) => a.matches("a[href*='#']")).map((a) => document.querySelector(a.getAttribute("href").replace(/^.*#/, "#"))).filter(Boolean);
 function markCurrent() {
   if (!sections.length) return;
   const y = window.innerHeight * 0.35;
@@ -254,6 +258,13 @@ if (track) {
   }, true);
 }
 
+/* ---------- "Voltar" da página de resultados: retorna ao mesmo ponto da página inicial ---------- */
+$$(".back-link").forEach((a) => a.addEventListener("click", (e) => {
+  const pasta = (p) => p.replace(/[^/]*$/, "");
+  const veioDoSite = document.referrer && pasta(new URL(document.referrer).pathname) === pasta(location.pathname);
+  if (veioDoSite && history.length > 1) { e.preventDefault(); history.back(); }
+}));
+
 /* ---------- Galeria completa com filtro (resultados.html) ---------- */
 const gallery = $("#gallery");
 let visibleItems = [];
@@ -264,10 +275,10 @@ if (gallery) {
   const countEl = $("[data-gallery-count]");
 
   const allItems = GALLERY.flatMap((g) =>
-    Array.from({ length: g.count }, (_, i) => ({
+    (g.files || Array.from({ length: g.count }, (_, i) => i + 1)).map((n) => ({
       key: g.key,
       label: g.label,
-      src: `assets/img/${g.key}-${String(i + 1).padStart(2, "0")}.webp`,
+      src: `assets/img/${g.key}-${String(n).padStart(2, "0")}.webp`,
     }))
   );
   // intercala os procedimentos em "Todos" para a vitrine ficar variada
@@ -280,7 +291,7 @@ if (gallery) {
   const itemsFor = (filter) => (filter === "all" ? interleaved : allItems.filter((it) => it.key === filter));
   // quantas fotos por vez: sempre fileiras completas (5 colunas no monitor, 2 no celular...)
   const pageSize = () => {
-    const cols = getComputedStyle(gallery).gridTemplateColumns.split(" ").length || 4;
+    const cols = parseInt(getComputedStyle(gallery).getPropertyValue("--cols")) || 4;
     return cols * (cols >= 4 ? 3 : cols === 3 ? 4 : 6);
   };
 
@@ -359,6 +370,9 @@ if (gallery) {
   });
   syncHeader();
   renderGallery();
+  // o destaque da cápsula do cabeçalho acompanha o filtro escolhido
+  requestAnimationFrame(() => movePill(currentLink()));
+  $$(".filter").forEach((b) => b.addEventListener("click", () => requestAnimationFrame(() => movePill(currentLink()))));
 
   /* ---------- Lightbox: janela que nasce do card ---------- */
   const lightbox = $(".lightbox");

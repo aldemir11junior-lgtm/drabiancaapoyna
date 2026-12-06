@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261206g" />
+  <link rel="stylesheet" href="css/style.css?v=20261207e" />
 </head>
 <body class="page-results">
 
@@ -42,15 +42,16 @@
         </span>
       </a>
 
-      <!-- menu centralizado em cápsula (igual aldemgestao.com.br) -->
-      <nav class="nav" aria-label="Navegação principal">
+      <!-- filtros dos resultados na cápsula central do cabeçalho (no celular/tablet ficam dentro da página) -->
+      <nav class="nav nav--filters" aria-label="Filtrar resultados por procedimento">
         <span class="nav__pill" aria-hidden="true"></span>
-        <ul class="nav__list">
-          <li><a href="index.html#sobre">Sobre</a></li>
-          <li><a href="index.html#procedimentos">Procedimentos</a></li>
-          <li><a href="index.html#resultados">Resultados</a></li>
-          <li><a href="index.html#duvidas">Dúvidas</a></li>
-        </ul>
+        <div class="nav__list" role="tablist">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+          <button class="filter" data-filter="toxina" role="tab" aria-selected="false">Toxina Botulínica</button>
+          <button class="filter" data-filter="labial" role="tab" aria-selected="false">Preenchimento Labial</button>
+          <button class="filter" data-filter="perfiloplastia" role="tab" aria-selected="false">Perfiloplastia</button>
+          <button class="filter" data-filter="frame-lift" role="tab" aria-selected="false">Frame Lift</button>
+        </div>
       </nav>
 
       <div class="header__actions">
@@ -66,10 +67,10 @@
   <!-- Menu mobile -->
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <ul>
+      <li><a href="index.html#inicio">Início</a></li>
       <li><a href="index.html#sobre">Sobre</a></li>
       <li><a href="index.html#procedimentos">Procedimentos</a></li>
       <li><a href="index.html#indicacoes">Indicações</a></li>
-      <li><a href="index.html#resultados">Resultados</a></li>
       <li><a href="index.html#processo">Como funciona</a></li>
       <li><a href="index.html#duvidas">Dúvidas</a></li>
     </ul>
@@ -78,30 +79,32 @@
 
   <main>
 
-    <!-- ============ TOPO DA PÁGINA ============ -->
-    <section class="page-hero">
+    <!-- ============ RESULTADOS: abertura + filtros + fotos numa seção só ============ -->
+    <section class="results-page" id="galeria">
+      <img src="assets/logo/monograma-dourado.png" alt="" class="results-page__mark" aria-hidden="true" />
       <div class="container">
-        <a href="index.html#resultados" class="back-link">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-          Voltar para o site
-        </a>
-        <p class="eyebrow reveal">Resultados reais</p>
-        <!-- o título e a contagem mudam conforme o procedimento escolhido (js/main.js) -->
-        <h1 class="page-title reveal" data-gallery-title>Todos os resultados</h1>
-        <p class="section-sub reveal"><span data-gallery-count>37</span> casos de pacientes atendidas pela Dra. Bianca. Toque em uma imagem para ampliar.</p>
-      </div>
-    </section>
+        <div class="results-head">
+          <div class="results-head__title">
+            <a href="index.html#procedimentos" class="back-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+              Voltar
+            </a>
+            <p class="eyebrow reveal">Resultados reais · antes e depois</p>
+            <!-- o título e a contagem mudam conforme o procedimento escolhido (js/main.js) -->
+            <h1 class="page-title reveal" data-gallery-title>Todos os resultados</h1>
+          </div>
+          <div class="results-head__meta reveal">
+            <span class="results-count"><b data-gallery-count>21</b><small>casos<br />reais</small></span>
+            <p>Pacientes atendidas pela Dra. Bianca. <br />Toque em uma imagem para ampliar.</p>
+          </div>
+        </div>
 
-    <!-- ============ GALERIA COMPLETA ============ -->
-    <section class="section results results--page" id="galeria">
-      <div class="container">
-        <div class="filters reveal" role="tablist" aria-label="Filtrar resultados por procedimento">
+        <div class="filters filters--capsule filters--inpage reveal" role="tablist" aria-label="Filtrar resultados por procedimento">
           <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Todos</button>
           <button class="filter" data-filter="toxina" role="tab" aria-selected="false">Toxina Botulínica</button>
           <button class="filter" data-filter="labial" role="tab" aria-selected="false">Preenchimento Labial</button>
           <button class="filter" data-filter="perfiloplastia" role="tab" aria-selected="false">Perfiloplastia</button>
           <button class="filter" data-filter="frame-lift" role="tab" aria-selected="false">Frame Lift</button>
-          <button class="filter" data-filter="skinbooster" role="tab" aria-selected="false">Skinbooster</button>
         </div>
 
         <div class="gallery" id="gallery"><!-- gerado em js/main.js --></div>
@@ -116,13 +119,13 @@
     <section class="cta">
       <div class="container cta__grid">
         <div class="cta__media reveal-mask">
-          <img src="assets/img/bianca-cta.webp" alt="Dra. Bianca Apoyná" loading="lazy" width="892" height="1280" />
+          <img src="assets/img/bianca-sobre.webp" alt="Dra. Bianca Apoyná" loading="lazy" width="1100" height="1377" />
         </div>
         <div class="cta__content">
           <p class="eyebrow eyebrow--light reveal">Agende sua avaliação</p>
           <h2 class="cta__title split-words">Gostou do que viu? Sua transformação começa com uma <em>conversa</em></h2>
           <p class="reveal">Vamos juntas planejar o que faz sentido para o seu rosto. Clique abaixo e fale diretamente comigo pelo WhatsApp.</p>
-          <a href="#" data-wa="Olá, Dra. Bianca! Vi os resultados no site e gostaria de agendar uma avaliação." class="btn btn--light btn--lg btn--shine magnetic reveal">
+          <a href="#" data-wa="Olá, Dra. Bianca! Vi os resultados no site e gostaria de agendar uma avaliação." class="btn btn--whats btn--lg btn--cta-wa btn--shine magnetic reveal">
             <svg viewBox="0 0 32 32" class="wa-icon" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.4L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
             Falar no WhatsApp
           </a>
@@ -150,7 +153,6 @@
           <li><a href="index.html#sobre" class="link-underline">Sobre</a></li>
           <li><a href="index.html#procedimentos" class="link-underline">Procedimentos</a></li>
           <li><a href="index.html#indicacoes" class="link-underline">Indicações</a></li>
-          <li><a href="index.html#resultados" class="link-underline">Resultados</a></li>
           <li><a href="index.html#duvidas" class="link-underline">Dúvidas</a></li>
         </ul>
       </div>
@@ -186,6 +188,6 @@
     <button class="lightbox__nav lightbox__nav--next" aria-label="Próximo">&#8250;</button>
   </div>
 
-  <script src="js/main.js?v=20261206g" defer></script>
+  <script src="js/main.js?v=20261207e" defer></script>
 </body>
 </html>
