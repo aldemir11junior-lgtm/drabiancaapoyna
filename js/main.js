@@ -21,8 +21,8 @@ const CONFIG = {
    "count" usa todas as fotos de 01 até N; "files" escolhe só os números listados. */
 const GALLERY = [
   { key: "toxina", label: "Toxina Botulínica", count: 5 },
-  { key: "labial", label: "Preenchimento Labial", files: [2, 4, 6, 8, 9, 16, 17] }, // só as que mostram antes e depois
-  { key: "perfiloplastia", label: "Perfiloplastia", files: [1, 2, 3, 4] }, // só as que mostram antes e depois
+  { key: "labial", label: "Preenchimento Labial", files: [21, 2, 4, 6, 8, 9, 16, 17] }, // só as que mostram antes e depois
+  { key: "perfiloplastia", label: "Perfiloplastia", files: [6, 1, 2, 3, 4] }, // só as que mostram antes e depois
   { key: "frame-lift", label: "Protocolo Frame Lift", count: 5 },
 ];
 
