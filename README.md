@@ -9,6 +9,8 @@ HTML, CSS e JavaScript puros, sem etapa de build. Publicado na Vercel.
 index.html            página principal
 resultados.html       página de resultados (carrossel com filtro por procedimento)
 manifest.webmanifest  ícone e atalho para o celular
+robots.txt            orientação para o Google (aponta o sitemap)
+sitemap.xml           lista de páginas para o Google
 css/style.css         visual (cores e fontes nas variáveis do começo)
 js/main.js            comportamento: galeria, menu, animações, links de WhatsApp e Instagram
 assets/img/           imagens usadas no site
