@@ -314,7 +314,7 @@ if (gallery) {
     const g = GALLERY.find((x) => x.key === currentFilter);
     if (titleEl) titleEl.textContent = g ? g.label : "Todos os resultados";
     if (countEl) countEl.textContent = itemsFor(currentFilter).length;
-    document.title = `${g ? g.label : "Resultados"} em Três Lagoas, MS | Dra. Bianca Apoyná`;
+    document.title = `${g ? g.label : "Resultados"} | Dra. Bianca Apoyná`;
     $$(".filter").forEach((b) => {
       const on = b.dataset.filter === currentFilter;
       b.classList.toggle("is-active", on);
